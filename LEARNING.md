@@ -1,6 +1,6 @@
 # Learning notes
 
-Read this until you can explain every line without looking. Interviewers ask "walk me through your code," and "Claude wrote it" is not an answer.
+How each part of the code works, and why it is written that way.
 
 ## caesar.py
 
