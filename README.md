@@ -54,7 +54,7 @@ Letter frequencies come from Robert Lewand, *Cryptological Mathematics* (2000), 
 
 ## Security note
 
-Caesar has 26 keys and only 25 of them change the text. Trying them all takes microseconds, and the cracker above does it automatically. It also keeps the letter pattern of the original, so frequency analysis works even without brute force. Caesar does not protect data in transit or at rest. Real systems use vetted ciphers such as AES-GCM through TLS or a maintained library, never a home-made scheme.
+Caesar has 26 keys and only 25 of them change the text. Trying them all on a short message takes under a millisecond, and the cracker above does it automatically. It also keeps the letter pattern of the original, so frequency analysis works even without brute force. Caesar does not protect data in transit or at rest. Real systems use vetted ciphers such as AES-GCM through TLS or a maintained library, never a home-made scheme.
 
 ## Known limits
 
