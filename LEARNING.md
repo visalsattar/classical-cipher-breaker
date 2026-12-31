@@ -119,9 +119,9 @@ C (since C99), Java and JavaScript truncate division toward zero, so `%` takes t
 
 In the password checker (Project 1) Unicode-awareness was correct, because the goal there was classifying characters, not doing arithmetic on them.
 
-## Interview questions
+## Design questions
 
-**1. How does your cracker find the key without knowing it?**
+**1. How does the cracker find the key without knowing it?**
 It decrypts with all 26 keys and scores each output with chi-squared against English letter frequencies. Real English has a recognisable shape (lots of e, t, a; almost no q, z), and only the correct key produces text with that shape. The lowest score wins.
 
 **2. When does it fail, and how would you know?**
