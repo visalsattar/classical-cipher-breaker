@@ -1,6 +1,6 @@
 # Classical Cipher Breaker
 
-A Caesar cipher and a frequency-analysis cracker in Python 3.11, standard library only. The cracker recovers the key from ciphertext alone, which is the point of the project: Caesar is not encryption you can rely on, and this repo shows why. Built for Project 2 of the DecodeLabs Cybersecurity internship.
+A Caesar cipher and a frequency-analysis cracker in Python 3.11, standard library only. The cracker recovers the key from ciphertext alone, which is the point of the project: Caesar is not encryption you can rely on, and this repo shows why. A small personal project.
 
 ## Usage
 
@@ -40,6 +40,23 @@ E(x) = (x + k) mod 26        D(x) = (x - k) mod 26
 Upper and lower case are kept. Every other character (spaces, digits, punctuation, accented letters, emoji) passes through unchanged. Decryption is encryption with the negated key.
 
 ## How the cracker works
+
+```mermaid
+flowchart TD
+    A(["Wkh txlfn eurzq ira..."]) --> B["<b>1. Try every key</b><br/>Decrypt with keys 0 to 25"]
+    B --> C["<b>2. Score each result</b><br/>Chi-squared against<br/>English letter frequencies"]
+    C --> D["<b>3. Keep the lowest score</b><br/>Closest to normal English"]
+    D --> E["<b>4. Enough text to trust it?</b><br/>At least 20 letters"]
+    E -->|Yes| F["<b>Confident: yes</b><br/>Key 3: The quick brown..."]
+    E -->|No| G["<b>Confident: no</b><br/>Best guess, may be wrong"]
+
+    classDef step fill:#1f3a5f,stroke:#58a6ff,color:#ffffff
+    classDef warn fill:#7a4b00,stroke:#e3b341,color:#ffffff
+    classDef good fill:#14532d,stroke:#56d364,color:#ffffff
+    class B,C,D,E step
+    class F good
+    class G warn
+```
 
 The cracker decrypts the ciphertext with all 26 keys and scores each candidate with Pearson's chi-squared statistic against standard English letter frequencies:
 

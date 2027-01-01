@@ -117,7 +117,7 @@ C (since C99), Java and JavaScript truncate division toward zero, so `%` takes t
 
 `isalpha()` and `isupper()` are Unicode-aware. `"Ç".isupper()` is `True`. If the code used it, `Ç` (code point 199) would go through the formula with base 65 and come out as some ASCII capital. That is still a letter, so decryption would shift it back as an ASCII letter and never return `Ç`. The round trip breaks. The cipher only defines a mapping for the 26 ASCII letters, so the check must be exactly those ranges.
 
-In the password checker (Project 1) Unicode-awareness was correct, because the goal there was classifying characters, not doing arithmetic on them.
+In my password checker, Unicode-awareness was correct, because the goal there was classifying characters, not doing arithmetic on them.
 
 ## Design questions
 
