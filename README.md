@@ -42,6 +42,7 @@ Upper and lower case are kept. Every other character (spaces, digits, punctuatio
 ## How the cracker works
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
 flowchart TD
     A(["Wkh txlfn eurzq ira..."]) --> B["<b>1. Try every key</b><br/>Decrypt with keys 0 to 25"]
     B --> C["<b>2. Score each result</b><br/>Chi-squared against<br/>English letter frequencies"]
